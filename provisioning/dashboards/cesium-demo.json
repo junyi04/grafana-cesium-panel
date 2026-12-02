@@ -1,0 +1,156 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cesium-demo-influxdb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "max": 60,
+          "min": -60,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": -20
+              },
+              {
+                "color": "red",
+                "value": 20
+              }
+            ]
+          },
+          "unit": "degree"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 20,
+        "w": 14,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "captionTarget": "last",
+        "colorMetric": "roll",
+        "pointSize": 7,
+        "showCaption": true,
+        "showSamples": true,
+        "showSatellite": true,
+        "showTrajectory": true,
+        "breakOnGap": true,
+        "maxGapSeconds": 15,
+        "initialFocus": "all",
+        "mapTiles": "osm",
+        "viewMode": "3d"
+      },
+      "pluginVersion": "1.0.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cesium-demo-influxdb"
+          },
+          "query": "from(bucket: \"satellite\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"satellite_position\")\n  |> filter(fn: (r) =>\n    r._field == \"latitude\" or\n    r._field == \"longitude\" or\n    r._field == \"height\"\n  )\n  |> pivot(\n    rowKey: [\"_time\"],\n    columnKey: [\"_field\"],\n    valueColumn: \"_value\"\n  )\n  |> keep(columns: [\"_time\", \"latitude\", \"longitude\", \"height\"])\n  |> sort(columns: [\"_time\"])\n  |> limit(n: 1000)",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cesium-demo-influxdb"
+          },
+          "query": "from(bucket: \"satellite\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"satellite_attitude\")\n  |> filter(fn: (r) =>\n    r._field == \"roll\" or\n    r._field == \"pitch\" or\n    r._field == \"yaw\"\n  )\n  |> aggregateWindow(every: 5s, fn: last, createEmpty: false)\n  |> pivot(\n    rowKey: [\"_time\"],\n    columnKey: [\"_field\"],\n    valueColumn: \"_value\"\n  )\n  |> keep(columns: [\"_time\", \"roll\", \"pitch\", \"yaw\"])\n  |> sort(columns: [\"_time\"])",
+          "refId": "B"
+        }
+      ],
+      "title": "Satellite mode (orbit and attitude)",
+      "type": "local-cesium-panel"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cesium-demo-influxdb"
+      },
+      "gridPos": {
+        "h": 20,
+        "w": 10,
+        "x": 14,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "showSatellite": false
+      },
+      "pluginVersion": "1.0.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cesium-demo-influxdb"
+          },
+          "query": "from(bucket: \"flight\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"flight_path\")\n  |> filter(fn: (r) => r.aircraft == \"Cesium_Air\")\n  |> filter(fn: (r) =>\n    r._field == \"longitude\" or\n    r._field == \"latitude\" or\n    r._field == \"height\"\n  )\n  |> pivot(\n    rowKey: [\"_time\"],\n    columnKey: [\"_field\"],\n    valueColumn: \"_value\"\n  )\n  |> keep(columns: [\"_time\", \"longitude\", \"latitude\", \"height\"])\n  |> sort(columns: [\"_time\"])",
+          "refId": "A"
+        }
+      ],
+      "title": "Aircraft mode (flight path)",
+      "type": "local-cesium-panel"
+    }
+  ],
+  "preload": false,
+  "refresh": "",
+  "schemaVersion": 42,
+  "time": {
+    "from": "2026-01-01T00:00:00.000Z",
+    "to": "2026-01-01T01:40:00.000Z"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "10s",
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h",
+      "1d"
+    ]
+  },
+  "timezone": "utc",
+  "title": "Cesium Demo",
+  "uid": "cesium-demo",
+  "version": 1
+}

@@ -1,0 +1,43 @@
+# Local demo environment. The default credentials are for local use only.
+services:
+  grafana:
+    extends:
+      file: .config/docker-compose-base.yaml
+      service: grafana
+    ports: !override
+      - "${GRAFANA_PORT:-3000}:3000"
+    environment:
+      INFLUX_URL: http://influxdb:8086
+      INFLUX_ORG: ${INFLUX_ORG:-cesium-demo}
+      INFLUX_TOKEN: ${INFLUX_TOKEN:-cesium-demo-token}
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      influxdb:
+        condition: service_healthy
+
+  influxdb:
+    image: influxdb:2.7
+    ports:
+      - "127.0.0.1:${INFLUX_PORT:-8087}:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_USERNAME:-admin}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_PASSWORD:-cesium-demo-password}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUX_ORG:-cesium-demo}
+      DOCKER_INFLUXDB_INIT_BUCKET: satellite
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN:-cesium-demo-token}
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - ./demo:/demo:ro
+      - ./demo/init-influxdb.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      # Port 8086 only opens after the one-time setup and seeding are done.
+      test: ["CMD", "influx", "ping", "--host", "http://localhost:8086"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+volumes:
+  grafana-data:
+  influxdb-data:
