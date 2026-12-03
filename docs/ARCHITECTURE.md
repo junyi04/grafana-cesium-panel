@@ -45,10 +45,10 @@
 │   │   ├── camera.test.ts            단위 테스트
 │   │   └── scene.test.ts             단위 테스트
 │   └── img/                          로고
-├── data/                             비행 CSV, 비행기 3D 모델
+├── data/                             비행기 3D 모델
 ├── demo/                             데모 데이터, InfluxDB 적재 스크립트
 ├── provisioning/                     데이터 소스와 대시보드 자동 등록
-├── scripts/                          데이터 생성·추출·적재 (Python)
+├── scripts/                          원본 텔레메트리 추출 (Python)
 ├── tests/                            e2e 테스트
 ├── docs/                             문서
 ├── .config/                          Grafana 도구가 관리 (수정 금지)

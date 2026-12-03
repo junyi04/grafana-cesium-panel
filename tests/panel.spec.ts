@@ -28,13 +28,6 @@ test('renders the globe and the legend in satellite mode', async ({ gotoPanelEdi
   await expect(panel.locator.getByTestId(testIds.legend)).toContainText('ROLL');
 });
 
-test('renders the globe without a legend in aircraft mode', async ({ gotoPanelEditPage, readProvisionedDashboard }) => {
-  const dashboard = await readProvisionedDashboard({ fileName: DEMO });
-  const { panel } = await gotoPanelEditPage({ dashboard, id: '2' });
-
-  await expect(panel.locator.getByTestId(testIds.viewer).locator('canvas').first()).toBeVisible();
-  await expect(panel.locator.getByTestId(testIds.legend)).toBeHidden();
-});
 
 test('hides the legend when satellite mode is turned off', async ({ gotoPanelEditPage, readProvisionedDashboard }) => {
   const dashboard = await readProvisionedDashboard({ fileName: DEMO });

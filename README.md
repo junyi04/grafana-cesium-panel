@@ -2,7 +2,7 @@
 
 Grafana에서 조회한 위성·항공기의 위치 데이터를 [CesiumJS](https://cesium.com/platform/cesiumjs/) 3D 지구본 위에 표시하는 패널 플러그인입니다.
 
-![데모 대시보드: 왼쪽은 위성 모드, 오른쪽은 비행기 모드](docs/images/demo.png)
+![데모 대시보드: 위성 궤도와 자세(roll)](docs/images/demo.png)
 
 ## 프로젝트 소개
 
@@ -22,7 +22,7 @@ InfluxDB의 시계열 데이터를 Grafana에서 조회하고, 선택한 시간 
 
 ## 빠른 시작
 
-별도의 데이터나 토큰 없이 가상 데이터로 실행해 볼 수 있습니다.
+별도의 데이터나 토큰 없이 예제 위성 데이터로 실행해 볼 수 있습니다.
 
 ### 1. 준비물
 
@@ -46,7 +46,7 @@ docker compose up -d --build --wait
 
 ### 3. 확인
 
-<http://localhost:3000/d/cesium-demo> 를 엽니다. 로그인은 필요 없습니다. 왼쪽에 위성 궤도, 오른쪽에 비행기가 보이면 성공입니다. 처음에는 표시까지 수십 초 걸릴 수 있습니다.
+<http://localhost:3000/d/cesium-demo> 를 엽니다. 로그인은 필요 없습니다. 지구본 위에 위성 궤도와 ROLL 범례가 보이면 성공입니다. 처음에는 표시까지 수십 초 걸릴 수 있습니다.
 
 3000번 포트를 이미 사용 중이라면 [포트 변경 방법](docs/DEPLOYMENT.md#포트와-접속-정보-변경)을 참고하세요.
 
@@ -90,6 +90,6 @@ Grafana 13.2 이상 · CesiumJS · React 19 · TypeScript · Webpack · InfluxDB
 |---|---|
 | `data/plane.glb` | [CesiumJS](https://github.com/CesiumGS/cesium/tree/main/Apps/SampleData/models/CesiumAir)의 `Cesium_Air.glb` (Apache License 2.0) |
 
-`data/flight.csv`와 `demo/`의 데이터는 [생성 스크립트](scripts/generate_demo_data.py)가 수식으로 만든 가상 데이터입니다.
+`demo/satellite.lp.gz`의 위성 위치는 인턴십 중 전달받은 시뮬레이션 데이터(정제본)입니다. `demo/attitude.lp.gz`의 자세 값은 [생성 스크립트](scripts/generate_demo_attitude.py)로 만든 **가상 데이터**이며 실제 위성의 자세가 아닙니다.
 
 비행기 모드는 [CesiumJS Flight Tracker 튜토리얼](https://cesium.com/learn/cesiumjs-learn/cesiumjs-flight-tracker/)을 참고해 구현했습니다.
