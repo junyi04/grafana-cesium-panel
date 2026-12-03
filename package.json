@@ -1,5 +1,5 @@
 {
-  "name": "cesium",
+  "name": "junyi04-cesium-panel",
   "version": "1.0.0",
   "scripts": {
     "build": "webpack -c ./webpack.config.ts --env production",
@@ -13,7 +13,7 @@
     "server": "docker compose up --build",
     "sign": "sign-plugin"
   },
-  "author": "Local",
+  "author": "junyi04",
   "license": "Apache-2.0",
   "devDependencies": {
     "@grafana/eslint-config": "^10.0.0",
@@ -79,5 +79,6 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
-  "packageManager": "npm@11.19.1"
+  "packageManager": "npm@11.19.1",
+  "description": "Grafana panel plugin that shows satellite and aircraft trajectories on a CesiumJS 3D globe"
 }

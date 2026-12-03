@@ -4,17 +4,44 @@
   "name": "Cesium Satellite Viewer",
   "id": "junyi04-cesium-panel",
   "info": {
-    "keywords": ["panel"],
-    "description": "",
+    "keywords": ["panel", "cesium", "3d", "globe", "map", "satellite", "orbit", "trajectory", "telemetry"],
+    "description": "Show satellite and aircraft trajectories on a CesiumJS 3D globe, colored by telemetry such as roll, pitch, and yaw.",
     "author": {
-      "name": "Local"
+      "name": "junyi04",
+      "url": "https://github.com/junyi04"
     },
     "logos": {
       "small": "img/logo.svg",
       "large": "img/logo.svg"
     },
-    "links": [],
-    "screenshots": [],
+    "links": [
+      {
+        "name": "Repository",
+        "url": "https://github.com/junyi04/grafana-cesium-panel"
+      },
+      {
+        "name": "Documentation",
+        "url": "https://github.com/junyi04/grafana-cesium-panel/tree/main/docs"
+      },
+      {
+        "name": "Raise issue",
+        "url": "https://github.com/junyi04/grafana-cesium-panel/issues"
+      },
+      {
+        "name": "License",
+        "url": "https://github.com/junyi04/grafana-cesium-panel/blob/main/LICENSE"
+      }
+    ],
+    "screenshots": [
+      {
+        "name": "Satellite orbit colored by roll",
+        "path": "img/screenshot-satellite.png"
+      },
+      {
+        "name": "Panel options",
+        "path": "img/screenshot-options.png"
+      }
+    ],
     "version": "%VERSION%",
     "updated": "%TODAY%"
   },
