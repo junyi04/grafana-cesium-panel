@@ -41,8 +41,8 @@
 Line protocol 예시입니다. 시각은 나노초입니다.
 
 ```text
-satellite_position,satellite=demo latitude=0.000000,longitude=127.000000,height=550000.0 1767225600000000000
-satellite_attitude,satellite=demo roll=0.0000,pitch=14.3828,yaw=0.0000 1767225600000000000
+satellite_position,satellite=simulation latitude=36.934529,longitude=137.825027,height=591503.9 1786611669061000000
+satellite_attitude,satellite=simulation roll=0.0000,pitch=50.4883,yaw=0.0000 1786611669000000000
 ```
 
 ## Flux 쿼리
@@ -87,13 +87,16 @@ from(bucket: "satellite")
 
 ## 데모 데이터
 
-위성과 비행 데이터 모두 [generate_demo_data.py](../scripts/generate_demo_data.py)가 수식으로 만든 **가상 데이터**이며 실제 운항 기록이 아닙니다.
+| 파일 | 내용 | 출처 |
+|---|---|---|
+| [demo/satellite.lp.gz](../demo/satellite.lp.gz) | 위성 위치 | 인턴십 중 전달받은 시뮬레이션 데이터(정제본). 아래 `extract_sat.py`로 추출 |
+| [demo/attitude.lp.gz](../demo/attitude.lp.gz) | 위성 자세 | [generate_demo_attitude.py](../scripts/generate_demo_attitude.py)가 수식으로 만든 **가상 데이터** |
 
-- 위성 위치는 10초, 자세는 5초 간격 (2026-01-01 00:00 UTC부터 약 96분)
-- 비행 경로는 인천에서 후쿠오카까지 5초 간격 625개 좌표 (약 52분)
-- 궤도선 분리 기능을 보여 주기 위해 중간에 2분의 공백이 있음
+- 2026-08-13 09:01 ~ 2026-08-14 00:12 UTC, 위치와 자세 모두 약 1초 간격
+- 자세 값은 색상·범례 기능을 보여 주기 위한 것으로, 실제 위성의 자세가 아닙니다. 다시 만들려면 `python3 scripts/generate_demo_attitude.py`를 실행합니다.
+- 데모 대시보드는 09:00 ~ 09:30 구간을 보여 줍니다. 쿼리의 `limit(n: 1000)` 때문에 앞의 약 17분이 표시됩니다.
 
-InfluxDB 볼륨이 **처음 만들어질 때 한 번만** 자동으로 적재됩니다. 파일을 다시 만들려면 `python3 scripts/generate_demo_data.py`를 실행합니다.
+InfluxDB 볼륨이 **처음 만들어질 때 한 번만** 자동으로 적재됩니다.
 
 ## 내 데이터 넣기
 
@@ -141,12 +144,3 @@ python3 scripts/extract_att.py   # data/attitude.lp 생성
 단위는 모두 도(°)이며, 위치 데이터와 타임스탬프를 기준으로 매칭해 표시합니다.
 
 `mpt_rpy_deg`의 정확한 의미와 기준 좌표계(ECI, ECEF, LVLH, 기체 좌표계 등)는 제공된 데이터만으로는 확정할 수 없어 추가 확인이 필요합니다. 현재는 3D 모델을 실제로 회전시키지 않고, 측정값을 색상과 수치로 보여 주는 데만 사용합니다.
-
-### 비행 CSV를 현재 시각으로 넣을 때
-
-[import_flight_to_influx.py](../scripts/import_flight_to_influx.py)는 `data/flight.csv`를 5초 간격으로, 현재 시각 무렵에 끝나도록 저장합니다.
-
-```bash
-INFLUX_URL=http://localhost:8087 INFLUX_ORG=cesium-demo INFLUX_TOKEN=cesium-demo-token \
-  python3 scripts/import_flight_to_influx.py
-```

@@ -34,7 +34,7 @@ GRAFANA_URL=http://localhost:3000 npm run e2e
 
 1. `main`에서 브랜치를 만듭니다. 예: `feat/...`, `fix/...`, `docs/...`
 2. 수정하고 `typecheck`, `lint`, `test:ci`, `build`를 실행합니다.
-3. 데모 대시보드에서 위성·비행기 모드를 모두 확인합니다.
+3. 데모 대시보드에서 위성 화면을 확인합니다. 비행기 모드는 패널 옵션의 `Satellite mode`를 꺼서 확인합니다.
 4. 옵션이나 데이터 형식이 바뀌면 `docs/`도 함께 수정합니다.
 5. Pull Request를 만듭니다.
 

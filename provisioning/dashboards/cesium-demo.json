@@ -32,32 +32,32 @@
             "mode": "thresholds"
           },
           "decimals": 1,
-          "max": 60,
-          "min": -60,
+          "displayName": "Satellite Roll",
+          "max": 180,
+          "min": -180,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
-                "value": null
+                "color": "green",
+                "value": 0
               },
               {
-                "color": "green",
-                "value": -20
+                "color": "#EAB839",
+                "value": -150
               },
               {
                 "color": "red",
-                "value": 20
+                "value": 0
               }
             ]
           },
           "unit": "degree"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 20,
-        "w": 14,
+        "w": 24,
         "x": 0,
         "y": 0
       },
@@ -69,12 +69,7 @@
         "showCaption": true,
         "showSamples": true,
         "showSatellite": true,
-        "showTrajectory": true,
-        "breakOnGap": true,
-        "maxGapSeconds": 15,
-        "initialFocus": "all",
-        "mapTiles": "osm",
-        "viewMode": "3d"
+        "showTrajectory": true
       },
       "pluginVersion": "1.0.0",
       "targets": [
@@ -95,36 +90,7 @@
           "refId": "B"
         }
       ],
-      "title": "Satellite mode (orbit and attitude)",
-      "type": "local-cesium-panel"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "cesium-demo-influxdb"
-      },
-      "gridPos": {
-        "h": 20,
-        "w": 10,
-        "x": 14,
-        "y": 0
-      },
-      "id": 2,
-      "options": {
-        "showSatellite": false
-      },
-      "pluginVersion": "1.0.0",
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "cesium-demo-influxdb"
-          },
-          "query": "from(bucket: \"flight\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"flight_path\")\n  |> filter(fn: (r) => r.aircraft == \"Cesium_Air\")\n  |> filter(fn: (r) =>\n    r._field == \"longitude\" or\n    r._field == \"latitude\" or\n    r._field == \"height\"\n  )\n  |> pivot(\n    rowKey: [\"_time\"],\n    columnKey: [\"_field\"],\n    valueColumn: \"_value\"\n  )\n  |> keep(columns: [\"_time\", \"longitude\", \"latitude\", \"height\"])\n  |> sort(columns: [\"_time\"])",
-          "refId": "A"
-        }
-      ],
-      "title": "Aircraft mode (flight path)",
+      "title": "Satellite",
       "type": "local-cesium-panel"
     }
   ],
@@ -132,8 +98,8 @@
   "refresh": "",
   "schemaVersion": 42,
   "time": {
-    "from": "2026-01-01T00:00:00.000Z",
-    "to": "2026-01-01T01:40:00.000Z"
+    "from": "2026-08-13T09:00:00.000Z",
+    "to": "2026-08-13T09:30:00.000Z"
   },
   "timepicker": {
     "refresh_intervals": [
