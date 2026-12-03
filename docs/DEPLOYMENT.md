@@ -50,9 +50,9 @@ Grafana **13.2.0 이상**이 필요합니다.
    ```bash
    npm ci
    npm run build
-   cp -r dist local-cesium-panel
-   zip -r local-cesium-panel.zip local-cesium-panel
-   rm -r local-cesium-panel
+   cp -r dist junyi04-cesium-panel
+   zip -r junyi04-cesium-panel.zip junyi04-cesium-panel
+   rm -r junyi04-cesium-panel
    ```
 
 2. 서버의 플러그인 폴더(기본 `/var/lib/grafana/plugins`)에 압축을 풉니다.
@@ -61,10 +61,10 @@ Grafana **13.2.0 이상**이 필요합니다.
 
    ```ini
    [plugins]
-   allow_loading_unsigned_plugins = local-cesium-panel
+   allow_loading_unsigned_plugins = junyi04-cesium-panel
    ```
 
-   환경변수로는 `GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=local-cesium-panel`입니다.
+   환경변수로는 `GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=junyi04-cesium-panel`입니다.
 
 4. Grafana를 재시작합니다.
 
@@ -83,8 +83,7 @@ Grafana **13.2.0 이상**이 필요합니다.
 
 <!--
 ████████████████████████████████████████████████████████████
-✏️ TODO(나중에) #8: 플러그인 ID 확정 후 수정
-   이 문서의 local-cesium-panel 을 최종 ID로 바꾸고,
+✏️ TODO(나중에) #8: 카탈로그 등록 후 수정
    카탈로그에 등록되면 설치 방법에 카탈로그 링크 추가하기
 ████████████████████████████████████████████████████████████
 -->

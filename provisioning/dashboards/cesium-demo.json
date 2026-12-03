@@ -91,7 +91,7 @@
         }
       ],
       "title": "Satellite",
-      "type": "local-cesium-panel"
+      "type": "junyi04-cesium-panel"
     }
   ],
   "preload": false,
