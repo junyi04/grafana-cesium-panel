@@ -36,7 +36,7 @@
 |---|---|---|---|---|
 | `satellite` | `satellite_position` | `satellite` | `latitude`, `longitude`, `height` | 위성 위치 |
 | `satellite` | `satellite_attitude` | `satellite` | `roll`, `pitch`, `yaw` | 위성 자세 |
-| `flight` | `flight_path` | `aircraft` | `longitude`, `latitude`, `height` | 비행 경로 |
+| `flight` | `flight_path` | `aircraft` | `longitude`, `latitude`, `height` | 비행 경로 (비행기 모드용 예시, 데모에는 없음) |
 
 Line protocol 예시입니다. 시각은 나노초입니다.
 
