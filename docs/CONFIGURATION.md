@@ -65,14 +65,14 @@ Threshold의 첫 단계(Base)는 가장 낮은 구간이며, 이후 값은 **작
 
 | 범위 | 색 |
 |---|---|
-| -20 미만 | 파랑 |
-| -20 이상 20 미만 | 초록 |
-| 20 이상 | 빨강 |
+| -150 미만 | 초록 |
+| -150 이상 0 미만 | 노랑 |
+| 0 이상 | 빨강 |
 
 필드마다 다르게 설정하려면 **Overrides → Fields with name**에서 `roll`, `pitch`, `yaw`를 선택합니다.
 
 ## 설정 화면
 
-![패널 옵션 (Cesium)](images/options1.png)
+![패널 옵션 (Cesium Satellite Viewer)](images/options1.png)
 
-![패널 옵션 (Standard options, Thresholds)](images/options2.png)
+![패널 옵션 (Standard options)](images/options2.png)
