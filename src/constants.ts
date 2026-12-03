@@ -1,5 +1,5 @@
 /** Grafana가 플러그인 정적 파일을 제공하는 경로 */
-export const PLUGIN_BASE = '/public/plugins/local-cesium-panel/';
+export const PLUGIN_BASE = '/public/plugins/junyi04-cesium-panel/';
 
 /** 지표면 아래로 묻히지 않도록 적용하는 최소 고도(m) */
 export const MIN_HEIGHT_M = 50;

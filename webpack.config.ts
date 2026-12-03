@@ -32,7 +32,7 @@ const config = async (env: Env): Promise<Configuration> => {
       }),
       new DefinePlugin({
         CESIUM_BASE_URL: JSON.stringify(
-          '/public/plugins/local-cesium-panel/cesium/'
+          '/public/plugins/junyi04-cesium-panel/cesium/'
         ),
       }),
     ],

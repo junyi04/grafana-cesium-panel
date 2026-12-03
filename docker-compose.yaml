@@ -4,13 +4,21 @@ services:
     extends:
       file: .config/docker-compose-base.yaml
       service: grafana
+    # .config/docker-compose-base.yaml still uses the scaffold ID (local-cesium-panel).
+    # It is managed by create-plugin, so the plugin ID parts are overridden here.
+    container_name: junyi04-cesium-panel
     ports: !override
       - "${GRAFANA_PORT:-3000}:3000"
     environment:
+      GF_LOG_FILTERS: plugin.junyi04-cesium-panel:debug
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: junyi04-cesium-panel
       INFLUX_URL: http://influxdb:8086
       INFLUX_ORG: ${INFLUX_ORG:-cesium-demo}
       INFLUX_TOKEN: ${INFLUX_TOKEN:-cesium-demo-token}
-    volumes:
+    volumes: !override
+      - ./dist:/var/lib/grafana/plugins/junyi04-cesium-panel
+      - ./provisioning:/etc/grafana/provisioning
+      - .:/root/junyi04-cesium-panel
       - grafana-data:/var/lib/grafana
     depends_on:
       influxdb:
