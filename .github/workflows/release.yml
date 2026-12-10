@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: grafana/plugin-actions/build-plugin@build-plugin/v2.0.2
+      - uses: grafana/plugin-actions/build-plugin@build-plugin/v2.0.3
         with:
           # @grafana/sign-plugin 4 requires Node.js 24.5 or later
           node-version: '24'
